@@ -200,22 +200,47 @@
     transform: none;
 }
 
-.shopRegisterHighlight {
+.registrationJoinHighlight {
     position: absolute;
-    width: 80%;
-    height: 4%;
-    left: 50%;
-    top: 88.5%;
-    transform: translate(-50%, -50%);
+    height: 2.8%;
     border: 2px solid red;
     box-sizing: border-box;
     pointer-events: none;
 }
 
-.shopRegisterArrow {
+.registrationJoinHighlight.shop {
+    left: 15%;
+    top: 87%;
+    width: 70%;
+}
+
+.registrationJoinHighlight.rider {
+    left: 31%;
+    top: 90.5%;
+    width: 38%;
+}
+
+.registrationSubmitHighlight {
+    position: absolute;
+    left: 9.2%;
+    width: 81.6%;
+    height: 6.5%;
+    border: 2px solid red;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.registrationSubmitHighlight.rider {
+    top: 79.6%;
+}
+
+.registrationSubmitHighlight.shop {
+    top: 72.2%;
+}
+
+.registrationSubmitArrow {
     position: absolute;
     left: 94.4%;
-    top: 88.5%;
     transform: translateY(-50%);
     color: red;
     font-size: 24px;
@@ -223,16 +248,57 @@
     pointer-events: none;
 }
 
-.shopRegisterLabel {
+.registrationSubmitLabel {
     position: absolute;
     left: 101.4%;
-    top: 88.5%;
     transform: translateY(-50%);
     color: red;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
     z-index: 1;
+    pointer-events: none;
+}
+
+.registrationSubmitWalkthrough.rider .registrationSubmitArrow,
+.registrationSubmitWalkthrough.rider .registrationSubmitLabel {
+    top: 82.85%;
+}
+
+.registrationSubmitWalkthrough.shop .registrationSubmitArrow,
+.registrationSubmitWalkthrough.shop .registrationSubmitLabel {
+    top: 75.45%;
+}
+
+.registrationJoinArrow {
+    position: absolute;
+    left: 94.4%;
+    transform: translateY(-50%);
+    color: red;
+    font-size: 24px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+.registrationJoinLabel {
+    position: absolute;
+    left: 101.4%;
+    transform: translateY(-50%);
+    color: red;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.registrationJoinWalkthrough.shop .registrationJoinArrow,
+.registrationJoinWalkthrough.shop .registrationJoinLabel {
+    top: 89%;
+}
+
+.registrationJoinWalkthrough.rider .registrationJoinArrow,
+.registrationJoinWalkthrough.rider .registrationJoinLabel {
+    top: 92.4%;
 }
 
 @media (max-width: 768px) {
@@ -257,20 +323,39 @@
         max-width: 100%;
     }
 
-    .shopRegisterWalkthrough {
+    .registrationJoinWalkthrough {
         padding-bottom: 60px;
     }
 
-    .shopRegisterArrow {
+    .registrationSubmitWalkthrough {
+        padding-bottom: 60px;
+    }
+
+    .registrationJoinArrow {
         left: 50%;
         top: auto;
         bottom: 25px;
         transform: translateX(-50%) rotate(-90deg);
     }
 
-    .shopRegisterLabel {
+    .registrationJoinLabel {
         left: 50%;
         top: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+        font-size: 12px;
+    }
+
+    .registrationSubmitArrow {
+        left: 50%;
+        top: auto !important;
+        bottom: 25px;
+        transform: translateX(-50%) rotate(90deg);
+    }
+
+    .registrationSubmitLabel {
+        left: 50%;
+        top: auto !important;
         bottom: 0;
         transform: translateX(-50%);
         font-size: 12px;

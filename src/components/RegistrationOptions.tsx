@@ -102,7 +102,7 @@ function RegistrationOptions() {
 
       <div className="registrationWalkthrough">
         <div
-          className={`registrationPhoneWrapper${selectedRole === "shop" && currentStep === 0 ? " shopRegisterWalkthrough" : ""}`}
+          className={`registrationPhoneWrapper${currentStep === 0 ? ` registrationJoinWalkthrough ${selectedRole}` : ""}${isLastStep ? ` registrationSubmitWalkthrough ${selectedRole}` : ""}`}
         >
           <div className="registrationPhone">
             <img
@@ -110,16 +110,39 @@ function RegistrationOptions() {
               alt={`${selectedRole === "rider" ? "Rider" : "Laundry shop"} registration, step ${currentStep + 1}`}
               key={`${selectedRole}-${currentStep}`}
             />
-            {selectedRole === "shop" && currentStep === 0 && (
-              <div className="shopRegisterHighlight" />
+            {currentStep === 0 && (
+              <div
+                className={`registrationJoinHighlight ${selectedRole}`}
+                aria-hidden="true"
+              />
+            )}
+            {isLastStep && (
+              <div
+                className={`registrationSubmitHighlight ${selectedRole}`}
+                aria-hidden="true"
+              />
             )}
           </div>
 
-          {selectedRole === "shop" && currentStep === 0 && (
+          {currentStep === 0 && (
             <>
-              <span className="shopRegisterArrow">→</span>
-              <span className="shopRegisterLabel">
-                Choose Laundry Shop Owner
+              <span className="registrationJoinArrow" aria-hidden="true">
+                →
+              </span>
+              <span className="registrationJoinLabel">
+                {selectedRole === "shop"
+                  ? "Become our Laundry Shop partner"
+                  : "Become our Rider"}
+              </span>
+            </>
+          )}
+          {isLastStep && (
+            <>
+              <span className="registrationSubmitArrow" aria-hidden="true">
+                →
+              </span>
+              <span className="registrationSubmitLabel">
+                Submit application
               </span>
             </>
           )}
