@@ -291,6 +291,21 @@
         bottom: -30px;
         transform: translateX(-50%) rotate(-90deg);
     }
+
+    .proceedOrderLabel {
+        left: 50%;
+        top: auto;
+        bottom: -50px;
+        transform: translateX(-50%);
+        font-size: 12px;
+    }
+
+    .proceedOrderArrow {
+        left: 50%;
+        top: auto;
+        bottom: -30px;
+        transform: translateX(-50%) rotate(-90deg);
+    }
 }
 
 @media (max-width: 480px) {
@@ -313,4 +328,38 @@
     .walkthroughDescription {
         font-size: 14px;
     }
+}
+
+.proceedOrderHighlight {
+    position: absolute;
+    width: 85%;
+    height: 7.5%;
+    left: 50.9%;
+    bottom: 4.6%;
+    transform: translateX(-50%);
+    border: 2px solid red;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.proceedOrderLabel {
+    position: absolute;
+    left: 101.4%;
+    bottom: 9%;
+    transform: translateY(50%);
+    color: red;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.proceedOrderArrow {
+    position: absolute;
+    left: 94.4%;
+    bottom: 9%;
+    transform: translateY(50%);
+    color: red;
+    font-size: 24px;
+    font-weight: 800;
+    pointer-events: none;
 }

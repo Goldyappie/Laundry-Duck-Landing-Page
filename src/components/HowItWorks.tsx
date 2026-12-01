@@ -3,6 +3,7 @@ import { useState } from "react"
 import customerSignUpImage from "../assets/CustomerSignUp.png"
 import choosingServiceImage from "../assets/ChoosingService.png"
 import chooseThisShopImage from "../assets/ChooseThisShop.png"
+import customerOrderImage from "../assets/CustomerOrder.png"
 import "../styles/HowItWorks.css"
 
 function HowItWorks() {
@@ -29,6 +30,13 @@ function HowItWorks() {
       title: "View Shop Details",
       description:
         "Check the laundry shop's details and select Choose This Shop to proceed.",
+    },
+    {
+      image: customerOrderImage,
+      number: "STEP 04",
+      title: "Customize Your Laundry Order",
+      description:
+        "Choose your preferred pickup option, select a laundry service, and adjust your order quantity before proceeding.",
     },
   ]
 
@@ -77,6 +85,10 @@ function HowItWorks() {
             {currentStep === 2 && (
               <div className="chooseShopHighlight" />
             )}
+
+            {currentStep === 3 && (
+              <div className="proceedOrderHighlight" />
+            )}
           </div>
 
           {currentStep === 0 && (
@@ -91,6 +103,15 @@ function HowItWorks() {
               <span className="chooseShopArrow">→</span>
               <span className="chooseShopLabel">
                 Click Choose This Shop
+              </span>
+            </>
+          )}
+
+          {currentStep === 3 && (
+            <>
+              <span className="proceedOrderArrow">→</span>
+              <span className="proceedOrderLabel">
+                Click Proceed to Order
               </span>
             </>
           )}
